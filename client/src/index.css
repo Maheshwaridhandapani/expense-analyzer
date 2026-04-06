@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@theme {
+  --background: var(--neo-bg);
+  --foreground: var(--neo-text);
+}
+
+@layer base {
+  body {
+    @apply bg-neo-bg text-neo-text transition-colors duration-200;
+  }
+  
+  .dark body {
+    @apply bg-dark-bg text-dark-text;
+  }
+
+  /* Force all blue/purple accents to pure grayscale in dark mode */
+  .dark .text-neo-blue, .dark .text-neo-purple {
+    color: #FFFFFF !important;
+  }
+  .dark .bg-neo-blue\/10, .dark .bg-neo-purple\/10 {
+    background-color: rgba(255,255,255, 0.1) !important;
+  }
+  .dark .bg-neo-blue\/5, .dark .bg-neo-purple\/5 {
+    background-color: rgba(255,255,255, 0.05) !important;
+  }
+  .dark .border-neo-blue\/20, .dark .border-neo-purple\/20 {
+    border-color: rgba(255,255,255, 0.2) !important;
+  }
+  .dark .shadow-neo-blue\/5, .dark .shadow-neo-purple\/5 {
+    box-shadow: 0 4px 6px -1px rgba(255,255,255, 0.05), 0 2px 4px -1px rgba(255,255,255, 0.03) !important;
+  }
+  .dark .shadow-neo-blue\/20 {
+    box-shadow: 0 4px 6px -1px rgba(255,255,255, 0.2), 0 2px 4px -1px rgba(255,255,255, 0.1) !important;
+  }
+  .dark .bg-primary-gradient {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    background-image: none !important;
+  }
+  .dark .text-gradient {
+    background: none !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-neo-border p-6 transition-colors duration-200;
+  }
+  
+  .dark .card {
+    @apply bg-dark-card border-none shadow-md shadow-black/20;
+  }
+
+  .btn-primary {
+    @apply bg-primary-gradient hover:opacity-90 text-white font-medium py-2 px-4 rounded-xl transition-all duration-200 active:scale-[0.98] outline-none shadow-sm shadow-neo-blue/20;
+  }
+
+  .dark .btn-primary {
+    @apply !bg-white !text-black hover:!bg-gray-200 shadow-white/10;
+    background-image: none !important;
+  }
+
+  .btn-secondary {
+    @apply bg-neo-tint text-neo-blue dark:bg-dark-border dark:text-white hover:opacity-80 font-medium py-2 px-4 rounded-xl transition-all duration-200 active:scale-[0.98] outline-none;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-neo-border rounded-xl focus:outline-none focus:ring-2 focus:ring-neo-blue/50 focus:border-neo-blue transition-all duration-200;
+  }
+
+  .dark .input-field {
+    @apply bg-dark-bg border-dark-border text-dark-text focus:ring-neo-blue/50 placeholder-dark-muted;
+  }
+
+  .text-gradient {
+    @apply bg-primary-gradient bg-clip-text text-transparent;
+  }
+
+  /* Futuristic Styles */
+  .card-glass {
+    @apply bg-white/40 dark:bg-dark-card/40 backdrop-blur-xl border border-white/20 dark:border-white/5 rounded-3xl transition-all duration-500 hover:shadow-2xl hover:shadow-neo-blue/10;
+  }
+
+  .card-futuristic {
+    @apply rounded-3xl border border-neo-border dark:border-dark-border transition-all duration-300 hover:shadow-xl hover:shadow-neo-blue/5 active:scale-[0.99];
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-200 rounded-full dark:bg-dark-border;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-300 dark:bg-gray-700;
+}
